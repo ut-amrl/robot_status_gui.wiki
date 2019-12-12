@@ -20,24 +20,25 @@ If you need to add more types do the following:
 1. Add another function for your type to the SubUpdateStruct.
 
 ex.
-
+```bash
   void incrementFreqYourType(const your::Type& msg) {
 
     gui_monitor->checkHzLabels_[label_num].new_freq = gui_monitor->checkHzLabels_[label_num].new_freq + 1;
   
   }
+```
 
 2. Add another type to the type_str if statement, and link it to your function make above.
 
 ex.
-
+```bash
     else if(type_str == "your/Type"){
 
       subUpdateStructs[i].label_num = static_cast<int>(i);
       ros::Subscriber sub = n.subscribe(gui_monitor->checkHzLabels_[i].topic, 10, &SubUpdateStruct::incrementFreqYourType, &subUpdateStructs[i]);
       subscribers.push_back(sub);
-
     }
+```bash
 
 ## Currently we support up to 10 monitors, if you need to add more, do the following for the following files
 
