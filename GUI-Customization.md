@@ -38,7 +38,7 @@ ex.
       ros::Subscriber sub = n.subscribe(gui_monitor->checkHzLabels_[i].topic, 10, &SubUpdateStruct::incrementFreqYourType, &subUpdateStructs[i]);
       subscribers.push_back(sub);
     }
-```bash
+```
 
 ## Currently we support up to 10 monitors, if you need to add more, do the following for the following files
 
